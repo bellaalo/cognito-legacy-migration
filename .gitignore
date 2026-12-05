@@ -1,0 +1,9 @@
+node_modules/
+cdk.out/
+.cdk.staging/
+coverage/
+dist/
+*.log
+.env
+.DS_Store
+cdk.context.json
