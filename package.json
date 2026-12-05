@@ -1,0 +1,45 @@
+{
+  "dependencies": {
+    "@aws-sdk/client-secrets-manager": "^3.1185.0",
+    "aws-cdk-lib": "^2.278.0",
+    "bcryptjs": "^3.0.3",
+    "constructs": "^10.8.1",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@swc/core": "^1.16.30",
+    "@swc/jest": "^0.2.39",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^24.19.4",
+    "@types/pg": "^8.23.1",
+    "aws-cdk": "^2.1149.0",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.16.0",
+    "jest": "^30.5.2",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.74.0"
+  },
+  "name": "cognito-legacy-migration",
+  "version": "0.1.0",
+  "description": "Reference demo: zero-downtime migration of users from a legacy SQL store to Amazon Cognito. Sample data only, not production client code.",
+  "license": "MIT",
+  "private": false,
+  "engines": {
+    "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bellaalo/cognito-legacy-migration.git"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "jest",
+    "synth": "cdk synth --quiet",
+    "ci": "npm run lint && npm run typecheck && npm test && npm run synth",
+    "generate:import-csv": "tsx src/import/cli.ts --out sample-data/dormant-users.csv",
+    "cdk": "cdk"
+  }
+}

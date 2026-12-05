@@ -1,0 +1,3 @@
+cognito:username,name,given_name,family_name,middle_name,nickname,preferred_username,profile,picture,website,email,email_verified,gender,birthdate,zoneinfo,locale,phone_number,phone_number_verified,address,updated_at,cognito:mfa_enabled,custom:legacy_user_id,password_hash
+ken@example.com,,Ken,Thompson,,,,,,,ken@example.com,TRUE,,,,,,FALSE,,1767225604,FALSE,00000000-0000-4000-8000-000000000005,
+radia@example.com,,Radia,van\, Dam,,,,,,,radia@example.com,TRUE,,,,,,FALSE,,1767225605,FALSE,00000000-0000-4000-8000-000000000006,
