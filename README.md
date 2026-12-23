@@ -8,54 +8,15 @@ Infrastructure is AWS CDK (TypeScript). The trigger is TypeScript. Tests and `cd
 
 ## Architecture
 
-```mermaid
-flowchart TD
-  app["App on the migration client"]
-  later["App on the SRP client"]
-  waf["AWS WAF web ACL"]
-  pool["Cognito user pool"]
-  mig["Client: USER_PASSWORD_AUTH"]
-  srp["Client: USER_SRP_AUTH"]
-  fn["Migrate-user Lambda"]
-  stub["Embedded sample directory"]
-  db["Optional private Postgres"]
-  secret["Secrets Manager secret"]
-  key["Customer managed KMS key"]
-  logs["CloudWatch Logs and metrics"]
-  csv["Dormant-user CSV import"]
+The default deploy keeps the sample directory inside the function. The private Postgres path is optional and is drawn with dashed arrows.
 
-  app --> waf
-  later --> waf
-  waf --> pool
-  mig --> pool
-  srp --> pool
-  pool -->|"user absent, password flow or forgot-password"| fn
-  fn --> stub
-  fn --> db
-  key --> secret
-  key --> logs
-  secret --> fn
-  fn --> logs
-  pool --> logs
-  csv -->|"empty password_hash, RESET_REQUIRED"| pool
-```
+![Reference architecture for lazy migration from a legacy SQL directory to Amazon Cognito](docs/diagrams/architecture.png)
 
-```mermaid
-sequenceDiagram
-  participant App
-  participant Cognito
-  participant Lambda
-  participant Legacy
-  App->>Cognito: InitiateAuth USER_PASSWORD_AUTH
-  alt User already in the pool
-    Cognito-->>App: Tokens or an authentication error
-  else User not in the pool
-    Cognito->>Lambda: UserMigration_Authentication
-    Lambda->>Legacy: Parameterized lookup and bcrypt compare
-    Lambda-->>Cognito: Attributes, CONFIRMED or RESET_REQUIRED, SUPPRESS
-    Cognito-->>App: Tokens, or a reset-required outcome
-  end
-```
+Editable source: [docs/diagrams/architecture.drawio](docs/diagrams/architecture.drawio)
+
+![First password sign-in while the user is still only in the legacy directory](docs/diagrams/lazy-migration.png)
+
+Editable source: [docs/diagrams/lazy-migration.drawio](docs/diagrams/lazy-migration.drawio)
 
 Forgot-password for an absent user is the same Lambda with `UserMigration_ForgotPassword`. That event has no password. The function looks the user up, returns attributes, and sets `messageAction` to `SUPPRESS`. Cognito sends the reset code.
 
@@ -96,6 +57,7 @@ The short version:
 | `docs/load-testing.md` | How to test, and what this repo refuses to invent. |
 | `docs/security.md` | KMS, WAF, `PreventUserExistenceErrors`, IAM, NIST SP 800-53 mapping. |
 | `docs/design-decisions.md` | Why the window, the two clients, the stub, and the empty hash column exist. |
+| `docs/diagrams/` | draw.io sources and rendered architecture, sequence, cutover, and IAM diagrams. |
 
 ## Prerequisites
 
