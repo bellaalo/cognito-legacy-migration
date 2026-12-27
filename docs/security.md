@@ -50,6 +50,10 @@ The Lambda's own error string is always `User migration failed`, for a missing u
 
 ## Least privilege
 
+![Trust boundaries and least privilege for the migration function and the CSV import role](diagrams/iam-trust.png)
+
+Editable source: [diagrams/iam-trust.drawio](diagrams/iam-trust.drawio)
+
 The migration function's role can:
 
 - `logs:CreateLogStream` and `logs:PutLogEvents` on its log group and that group's streams.

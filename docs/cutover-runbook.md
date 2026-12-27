@@ -4,6 +4,10 @@ Zero downtime here means the application starts sending sign-in to Cognito befor
 
 This runbook does not include a numeric drain threshold, error budget, or latency target. Set those from your own baseline. This repository has no measured traffic.
 
+![Cutover phases for the migration window](diagrams/cutover-phases.png)
+
+Editable source: [diagrams/cutover-phases.drawio](diagrams/cutover-phases.drawio)
+
 ## Before you start
 
 - Deploy the stack in a non-production account and run the sample users in [SAMPLE_CREDENTIALS.md](../sample-data/SAMPLE_CREDENTIALS.md) through the migration client. Ada should come back `CONFIRMED`. Edsger should come back `RESET_REQUIRED`. Linus should not be created. A wrong password and an unknown email should look the same to the client.
